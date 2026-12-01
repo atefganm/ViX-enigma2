@@ -852,10 +852,8 @@ class InfoBarShowHide(InfoBarScreenSaver):
 				self.secondInfoBarWasShown = False
 				self.resetAlpha()
 		elif self.__state == self.STATE_HIDDEN and self.EventViewIsShown:
-			try:
-				self.eventView.close()
-			except:
-				pass
+			if eventView := getattr(self, "eventView", None):
+				eventView.close()
 			self.EventViewIsShown = False
 		# elif hasattr(self, "pvrStateDialog"):
 		# 	if self.dimmed > 0:
@@ -898,10 +896,8 @@ class InfoBarShowHide(InfoBarScreenSaver):
 			if self.secondInfoBarScreen and self.secondInfoBarScreen.shown:
 				self.secondInfoBarScreen.hide()
 			elif self.EventViewIsShown:
-				try:
-					self.eventView.close()
-				except:
-					pass
+				if eventView := getattr(self, "eventView", None):
+					eventView.close()
 				self.EventViewIsShown = False
 
 	def _helpToggleShowLong(self):
@@ -2494,12 +2490,8 @@ class InfoBarSeek:
 		seekable = self.getSeek()
 		if seekable is not None:
 			len = seekable.getLength()
-			try:
-				tmp = self.cueGetEndCutPosition()
-				if tmp:
-					len = (False, tmp)
-			except:
-				pass
+			if hasattr(self, "cueGetEndCutPosition") and (tmp := self.cueGetEndCutPosition()):  # needs InfoBarCueSheetSupport
+				len = (False, tmp)
 			pos = seekable.getPlayPosition()
 			speednom = self.seekstate[1] or 1
 			speedden = self.seekstate[2] or 1
@@ -3032,9 +3024,7 @@ class InfoBarJobman:
 
 class InfoBarPiP:
 	def __init__(self):
-		try:
-			self.session.pipshown
-		except:
+		if not hasattr(self.session, "pipshown"):
 			self.session.pipshown = False
 
 		self.lastPiPService = None

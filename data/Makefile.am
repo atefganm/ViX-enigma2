@@ -30,16 +30,12 @@ if HAVE_TEXTLCD
 SUBDIRS += displaytext
 endif
 
-if HAVE_COLORLCD2
+if HAVE_COLORLCD
 SUBDIRS += display96
 endif
 
-if HAVE_COLORLCD1
+if HAVE_COLORLCD128
 SUBDIRS += display128
-endif
-
-if HAVE_COLORLCD3
-SUBDIRS += display128dm
 endif
 
 if HAVE_COLORLCD220

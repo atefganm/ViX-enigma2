@@ -7,8 +7,6 @@ from enigma import Misc_Options, eDVBCIInterfaces, eDVBResourceManager, getEnigm
 
 from Components.RcModel import rc_model
 from Tools.Directories import fileCheck, fileExists, fileHas, pathExists, resolveFilename, SCOPE_LIBDIR, SCOPE_SKIN, fileReadLine, fileReadLines
-from Tools.HardwareInfo import HardwareInfo
-from boxbranding import getMachineBuild
 
 
 class BoxInformation:
@@ -83,13 +81,7 @@ BoxInfo.boxInfo["kernel"] = Versions.split(" ", 3)[2].split("-", 1)[0].strip() i
 SystemInfo = BoxInfo.boxInfo
 
 
-if BoxInfo.getItem("model") in ("dm800se", "dm800sev2"):
-	CHIPSET = "7413"
-elif BoxInfo.getItem("model") in ("dm7080", "dm820"):
-	CHIPSET = "7435"
-elif BoxInfo.getItem("model") in ("dm520", "dm525"):
-	CHIPSET = "73625"
-elif BoxInfo.getItem("model") in ("dm900", "dm920", "et13000"):
+if BoxInfo.getItem("model") in ("dm900", "dm920", "et13000"):
 	CHIPSET = "7252s"
 elif BoxInfo.getItem("model") in ("hd51", "vs1500", "h7", "h17"):
 	CHIPSET = "7251s"
@@ -315,13 +307,11 @@ SystemInfo["hasRCA"] = SystemInfo["rca"]
 SystemInfo["hasScart"] = SystemInfo["scart"]
 SystemInfo["hasScartYUV"] = SystemInfo["scartyuv"]
 SystemInfo["hasYUV"] = SystemInfo["yuv"]
-SystemInfo["HDMIin"] = getMachineBuild() in ("dm7080", "dm820", "dm900", "dm920")
-SystemInfo["needsVideoJudderDriverFix"] = BOXTYPE in ("gbquad4kpro", "vuduo4klite")
 SystemInfo["scalerSharpnessWorkaround"] = BOXTYPE in ("gbquad", "gbquadplus")
-SystemInfo["dmVideoRates"] = MODEL in ("dm7080", "dm820", "dm900", "dm920")
+SystemInfo["dmVideoRates"] = MODEL in ("dm900", "dm920")
 
 SystemInfo["VideoModes"] = CHIPSET.replace("hi", "") in (  # 2160p and 1080p capable hardware...
-	"5272s", "7251", "7251s", "7252", "7252s", "7278", "7366", "7376", "7435", "7444s", "72604", "3798cv200", "3798mv200", "3798mv200advca", "3798mv200h", "3798mv300"
+	"5272s", "7251", "7251s", "7252", "7252s", "7278", "7366", "7376", "7444s", "72604", "3798cv200", "3798mv200", "3798mv200advca", "3798mv200h", "3798mv300"
 ) and (
 	["720p", "1080p", "2160p", "2160p30", "1080i", "576p", "576i", "480p", "480i"],  # Normal modes.
 	{"720p", "1080p", "2160p", "2160p30", "1080i"}  # Widescreen modes.

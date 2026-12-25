@@ -20,70 +20,12 @@
 
 extern "C" {
 #include <jpeglib.h>
-#include <gif_lib.h>
 }
 
 #include <nanosvg.h>
 #include <nanosvgrast.h>
 
-#ifdef DREAMBCM_ION_ACCEL
-#ifdef DREAMBCM_RUNTIME_DEBUG
-static bool dreambcm_png_env_disabled(const char *value)
-{
-	if (!value || !value[0])
-		return false;
-	if (value[0] == '0' && value[1] == 0)
-		return true;
-	if (!strcmp(value, "no") || !strcmp(value, "false") || !strcmp(value, "off"))
-		return true;
-	return false;
-}
-
-static bool dreambcm_png_env_enabled(const char *value)
-{
-	if (!value || !value[0])
-		return false;
-	if (value[0] == '1' && value[1] == 0)
-		return true;
-	if (!strcmp(value, "yes") || !strcmp(value, "true") || !strcmp(value, "on"))
-		return true;
-	return false;
-}
-
-static bool dreambcm_png32_palette_enabled()
-{
-	const char *value = getenv("DREAMBCM_PNG32_PALETTE");
-	return !dreambcm_png_env_disabled(value);
-}
-
-static bool dreambcm_png32_palette_alpha_only()
-{
-	return dreambcm_png_env_enabled(getenv("DREAMBCM_PNG32_PALETTE_ALPHA_ONLY"));
-}
-
-static bool dreambcm_png32_trace_enabled()
-{
-	const char *value = getenv("DREAMBCM_PNG32_TRACE");
-	return value && !dreambcm_png_env_disabled(value);
-}
-#else
-static inline bool dreambcm_png32_palette_enabled()
-{
-	return true;
-}
-
-static inline bool dreambcm_png32_palette_alpha_only()
-{
-	return false;
-}
-
-static inline bool dreambcm_png32_trace_enabled()
-{
-	return false;
-}
-#endif
-#endif
-
+#include <webp/decode.h>
 
 // Thread-safe half of loadPNG(): read and convert the file into plain memory (`out.ok` tells whether it worked).
 void pngDecodeToBuffer(const char *filename, PngDecoded &out)
@@ -150,13 +92,6 @@ void pngDecodeToBuffer(const char *filename, PngDecoded &out)
 	png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, &interlace_type, 0, 0);
 	channels = png_get_channels(png_ptr, info_ptr);
 	trns = png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS);
-#ifdef DREAMBCM_ION_ACCEL
-	bool dreambcm_force_palette_png32 = dreambcm_png32_palette_enabled() &&
-		(color_type == PNG_COLOR_TYPE_PALETTE) &&
-		(!dreambcm_png32_palette_alpha_only() || trns);
-#else
-	bool dreambcm_force_palette_png32 = false;
-#endif
 	//eDebug("[ePNG] %s: before %dx%dx%dbpcx%dchan coltyp=%d", filename, (int)width, (int)height, bit_depth, channels, color_type);
 
 	/*
@@ -178,26 +113,6 @@ void pngDecodeToBuffer(const char *filename, PngDecoded &out)
 		png_set_gray_to_rgb(png_ptr);
 		png_set_bgr(png_ptr);
 	}
-
-#ifdef DREAMBCM_ION_ACCEL
-	if (dreambcm_force_palette_png32)
-	{
-		/*
-		 * DM9x0: indexed PNGs are expanded to 32-bit at load time. DreamOS
-		 * sends the same ePixmap PNG class to FBIO_ACCEL as FORMAT 0x07c68888
-		 * surfaces and does not use palette opcodes 0x78/0x79/0x7a.
-		 */
-		png_set_palette_to_rgb(png_ptr);
-		if (trns)
-			png_set_tRNS_to_alpha(png_ptr);
-		else
-			png_set_add_alpha(png_ptr, 255, PNG_FILLER_AFTER);
-		png_set_bgr(png_ptr);
-
-		if (dreambcm_png32_trace_enabled())
-			eDebug("[dreamBCM:ePNG] palette PNG -> 32-bit for %s trns=%d", filename, trns ? 1 : 0);
-	}
-#endif
 
 	if (color_type == PNG_COLOR_TYPE_RGB) {
 		if (trns)
@@ -243,7 +158,7 @@ void pngDecodeToBuffer(const char *filename, PngDecoded &out)
 	}
 
 	int num_palette = -1, num_trans = -1;
-	if (!dreambcm_force_palette_png32 && color_type == PNG_COLOR_TYPE_PALETTE) {
+	if (color_type == PNG_COLOR_TYPE_PALETTE) {
 		if (png_get_valid(png_ptr, info_ptr, PNG_INFO_PLTE)) {
 			png_color *palette;
 			png_get_PLTE(png_ptr, info_ptr, &palette, &num_palette);
@@ -801,6 +716,55 @@ ePtr<gPixmap> svgBufferToCachedPixmap(const char *filename, const std::vector<un
 	return result;
 }
 
+int loadWEBP(ePtr<gPixmap> &result, const char *filename, int cached)
+{
+	if (cached && (result = PixmapCache::Get(filename)))
+		return 0;
+
+	result = 0;
+	CFile infile(filename, "rb");
+	if (!infile)
+		return -1;
+	std::vector<uint8_t> data;
+	uint8_t chunk[16384];
+	size_t n;
+	while ((n = fread(chunk, 1, sizeof(chunk), infile)) > 0)
+		data.insert(data.end(), chunk, chunk + n);
+
+	WebPBitstreamFeatures features;
+	if (WebPGetFeatures(data.data(), data.size(), &features) != VP8_STATUS_OK || features.width <= 0 || features.height <= 0)
+	{
+		eWarning("[loadWEBP] not a valid WebP image %s", filename);
+		return -1;
+	}
+	if (features.has_animation)
+	{
+		eWarning("[loadWEBP] animated WebP is not supported %s", filename);
+		return -1;
+	}
+
+	// WebP files are mostly posters and photos, so the same accel rule as loadJPG()
+#ifdef HAVE_EGL
+	int webp_accel = gPixmap::accelNever;
+#else
+	int webp_accel = gPixmap::accelAuto;
+#endif
+	ePtr<gPixmap> pixmap = new gPixmap(features.width, features.height, 32, cached ? PixmapCache::PixmapDisposed : NULL, webp_accel);
+	gUnmanagedSurface *surface = pixmap->surface;
+	// straight into the surface, which is B, G, R, A in memory like loadJPG() writes it
+	if (!WebPDecodeBGRAInto(data.data(), data.size(), (uint8_t *)surface->data, (size_t)surface->stride * surface->y, surface->stride))
+	{
+		eWarning("[loadWEBP] decode failed %s", filename);
+		return -1;
+	}
+	surface->transparent = features.has_alpha;
+	result = pixmap;
+
+	if (cached)
+		PixmapCache::Set(filename, result);
+	return 0;
+}
+
 int loadImage(ePtr<gPixmap> &result, const char *filename, int accel, int width, int height, int cached, float scale, int keepAspect, int align)
 {
 	if (endsWith(filename, ".png"))
@@ -809,8 +773,8 @@ int loadImage(ePtr<gPixmap> &result, const char *filename, int accel, int width,
 		return loadSVG(result, filename, cached == -1 ? 1 : cached, width, height, scale, keepAspect, align);
 	else if (endsWith(filename, ".jpg"))
 		return loadJPG(result, filename, cached == -1 ? 0 : cached);
-	else if (endsWith(filename, ".gif"))
-		return loadGIF(result, filename, accel, 0);
+	else if (endsWith(filename, ".webp"))
+		return loadWEBP(result, filename, cached == -1 ? 0 : cached);
 	return 0;
 }
 
@@ -827,166 +791,4 @@ int savePNG(const char *filename, gPixmap *pixmap)
 	if (result != 0)
 		::unlink(filename);
 	return result;
-}
-
-static void loadGIFFile(GifFile* filepara)
-{
-	unsigned char *pic_buffer = NULL;
-	int px, py, i, j;
-	unsigned char *fbptr;
-	unsigned char *slb=NULL;
-	GifFileType *gft;
-	GifRecordType rt;
-	GifByteType *extension;
-	ColorMapObject *cmap;
-	int cmaps;
-	int extcode;
-
-#if !defined(GIFLIB_MAJOR) || ( GIFLIB_MAJOR < 5)
-	gft = DGifOpenFileName(filepara->file);
-#else
-	{
-		int err;
-		gft = DGifOpenFileName(filepara->file, &err);
-	}
-#endif
-	if (gft == NULL)
-		return;
-	do
-	{
-		if (DGifGetRecordType(gft, &rt) == GIF_ERROR)
-			goto ERROR_R;
-		switch(rt)
-		{
-			case IMAGE_DESC_RECORD_TYPE:
-				if (DGifGetImageDesc(gft) == GIF_ERROR)
-					goto ERROR_R;
-				filepara->ox = px = gft->Image.Width;
-				filepara->oy = py = gft->Image.Height;
-				pic_buffer = new unsigned char[px * py];
-				filepara->pic_buffer = pic_buffer;
-				slb = pic_buffer;
-
-				if (pic_buffer != NULL)
-				{
-					cmap = (gft->Image.ColorMap ? gft->Image.ColorMap : gft->SColorMap);
-					cmaps = cmap->ColorCount;
-					filepara->palette_size = cmaps;
-					filepara->palette = new gRGB[cmaps];
-					for (i = 0; i != cmaps; ++i)
-					{
-						filepara->palette[i].a = 0;
-						filepara->palette[i].r = cmap->Colors[i].Red;
-						filepara->palette[i].g = cmap->Colors[i].Green;
-						filepara->palette[i].b = cmap->Colors[i].Blue;
-					}
-
-					fbptr = pic_buffer;
-					if (!(gft->Image.Interlace))
-					{
-						for (i = 0; i < py; i++, fbptr += px * 3)
-						{
-							if (DGifGetLine(gft, slb, px) == GIF_ERROR)
-								goto ERROR_R;
-							slb += px;
-						}
-					}
-					else
-					{
-						for (j = 0; j < 4; j++)
-						{
-							slb = pic_buffer;
-							for (i = 0; i < py; i++)
-							{
-								if (DGifGetLine(gft, slb, px) == GIF_ERROR)
-									goto ERROR_R;
-								slb += px;
-							}
-						}
-					}
-				}
-				break;
-			case EXTENSION_RECORD_TYPE:
-				if (DGifGetExtension(gft, &extcode, &extension) == GIF_ERROR)
-					goto ERROR_R;
-				while (extension != NULL)
-					if (DGifGetExtensionNext(gft, &extension) == GIF_ERROR)
-						goto ERROR_R;
-				break;
-			default:
-				break;
-		}
-	}
-	while (rt != TERMINATE_RECORD_TYPE);
-
-#if !defined(GIFLIB_MAJOR) || ( GIFLIB_MAJOR < 5) || (GIFLIB_MAJOR == 5 && GIFLIB_MINOR == 0)
-	DGifCloseFile(gft);
-#else
-	{
-		int err;
-		DGifCloseFile(gft, &err);
-	}
-#endif
-	return;
-ERROR_R:
-	eDebug("[loadGIFFile] <Error gif>");
-#if !defined(GIFLIB_MAJOR) || ( GIFLIB_MAJOR < 5) || (GIFLIB_MAJOR == 5 && GIFLIB_MINOR == 0)
-	DGifCloseFile(gft);
-#else
-	{
-		int err;
-		DGifCloseFile(gft, &err);
-	}
-#endif
-}
-
-int loadGIF(ePtr<gPixmap> &result, const char *filename, int accel,int cached)
-{
-
-	if (cached && (result = PixmapCache::Get(filename)))
-		return 0;
-
-	GifFile * m_filepara = new GifFile(filename);
-
-	loadGIFFile(m_filepara);
-
-	if(m_filepara->pic_buffer == NULL)
-	{
-		delete m_filepara;
-		m_filepara = NULL;
-		result = 0;
-		return 0;
-	}
-
-	result = new gPixmap(m_filepara->ox, m_filepara->oy, 8, cached ? PixmapCache::PixmapDisposed : NULL, accel);
-	gUnmanagedSurface *surface = result->surface;
-	surface->clut.data = m_filepara->palette;
-	surface->clut.colors = m_filepara->palette_size;
-	m_filepara->palette = NULL; // transfer ownership
-	int o_y=0, u_y=0, v_x=0, h_x=0;
-	int extra_stride = surface->stride - surface->x;
-
-	unsigned char *tmp_buffer=((unsigned char *)(surface->data));
-	unsigned char *origin = m_filepara->pic_buffer;
-
-	gColor background;
-	gRGB bg(0,0,0,255);
-	//gRGB bg(m_conf.background);
-	background = surface->clut.findColor(bg);
-
-	for(int a = m_filepara->oy; a > 0; --a)
-	{
-
-		memcpy(tmp_buffer, origin, m_filepara->ox);
-		tmp_buffer += m_filepara->ox;
-		origin += m_filepara->ox;
-		tmp_buffer += extra_stride;
-	}
-
-	if (cached)
-		PixmapCache::Set(filename, result);
-
-	delete m_filepara;
-	m_filepara = NULL;
-	return 0;
 }

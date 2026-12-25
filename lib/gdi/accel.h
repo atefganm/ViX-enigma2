@@ -26,7 +26,6 @@ public:
 
 	int accelAlloc(gUnmanagedSurface* surface);
 	void accelFree(gUnmanagedSurface* surface);
-	void dreamBCMPagecopyStat();
 
 	// Cheap, lock-free check for whether setAccelMemorySpace() ever ran (it's
 	// only ever written once, at startup, before any surface allocation can
@@ -36,7 +35,6 @@ public:
 	bool hasAccelMemory() const { return m_accel_size != 0; }
 
 	void dumpDebug();
-	void setAccelDebug(bool enable) { m_accel_debug = enable; }
 private:
 	struct MemoryBlock {
 		gUnmanagedSurface *surface;
@@ -60,7 +58,6 @@ private:
 	int m_bcm_accel_state;
 
 	static gAccel *instance;
-	bool m_accel_debug = false;
 };
 
 #endif

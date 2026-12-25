@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:35+0000\n"
+"POT-Creation-Date: 2026-12-20 21:49+0000\n"
 "PO-Revision-Date: 2026-02-07 11:44+0200\n"
 "Last-Translator: xcentaurix\n"
 "Language-Team: AndyBlacburn, j-ot, Trial, xcentaurix\n"
@@ -771,18 +771,16 @@ msgid "%d cores"
 msgstr "%d Kerne"
 
 #, python-format
-msgid "%d days"
-msgstr "%d Tage"
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d Tag"
+msgstr[1] "%d Tage"
 
 #, python-format
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d Stunde"
 msgstr[1] "%d Stunden"
-
-#, python-format
-msgid "%d hours"
-msgstr "%d Stunden"
 
 #, python-format
 msgid "%d items"
@@ -839,10 +837,6 @@ msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d Sekunde"
 msgstr[1] "%d Sekunden"
-
-#, python-format
-msgid "%d seconds"
-msgstr "%d Sekunden"
 
 #, python-format
 msgid "%d slots have been created on the device.\n"
@@ -1018,6 +1012,10 @@ msgid "%s webif disabled"
 msgstr "%s Web-Interface deaktiviert"
 
 #, python-format
+msgid "%s webif does not allow %s (httpallowed in %s)"
+msgstr "%s Web-Interface erlaubt %s nicht (httpallowed in %s)"
+
+#, python-format
 msgid "%s%d Min"
 msgstr "%s%d Min"
 
@@ -1040,6 +1038,10 @@ msgstr ""
 #, python-format
 msgid "'%s' already exists"
 msgstr "'%s' existiert bereits"
+
+#, python-format
+msgid "'%s' is a swap partition and cannot be used as HDD."
+msgstr "'%s' ist eine SWAP-Partition und kann nicht als HDD verwendet werden."
 
 msgid "'Network peer' automatically detects other Enigma2 receivers on the local network. You can also manually enter the URL or IP address."
 msgstr "'Netzwerk Peer' erkennt andere E2-Receiver automatisch im lokalen Netzwerk. Du kannst natürlich auch manuell die URL oder IP-Adresse eingeben."
@@ -1069,9 +1071,8 @@ msgstr "(PiP)"
 msgid "(Radio)"
 msgstr "(Radio)"
 
-#, python-format
-msgid "(Show only reader) (%s)"
-msgstr "(Zeige nur Kartenleser) (%s)"
+msgid "(Show only reader)"
+msgstr "(Zeige nur Kartenleser)"
 
 msgid "(TV)"
 msgstr "(TV)"
@@ -1150,18 +1151,6 @@ msgstr "/s"
 
 msgid "0"
 msgstr "0"
-
-msgid "1 day"
-msgstr "1 Tag"
-
-msgid "1 hour"
-msgstr "1 Stunde"
-
-msgid "1 minute"
-msgstr "1 Minute"
-
-msgid "1 second"
-msgstr "1 Sekunde"
 
 msgid "1,1"
 msgstr ""
@@ -1514,9 +1503,6 @@ msgstr ""
 
 msgid "A full image backup can be created at any time."
 msgstr "Ein Komplettbackup kann jederzeit erstellt werden."
-
-msgid "A full reboot is needed for this change. Reboot now?"
-msgstr "Für diese Änderung ist ein vollständiger Neustart nötig. Jetzt neu starten?"
 
 msgid "A highlight on the remote control image shows which button the help refers to. If more than one button performs the indicated function, more than one highlight will be shown. Text below the list indicates whether the function is for a long press of the button(s)."
 msgstr "Die betreffenden Tasten sind im Fernbedienungsbild hervorgehoben. Bei mehreren Tasten werden alle markiert. Der Text unter der Liste zeigt an, ob kurzer oder langer Tastendruck gemeint ist."
@@ -1916,9 +1902,6 @@ msgstr "Nach Stromausfall"
 msgid "Agenten"
 msgstr ""
 
-msgid "Aggressive"
-msgstr "Aggressiv"
-
 msgid "Aland Islands"
 msgstr "Aland Islands"
 
@@ -2173,6 +2156,13 @@ msgstr "Animationen"
 
 msgid "Anime"
 msgstr ""
+
+msgid ""
+"Another job is running,\n"
+"Please wait for it to finish, before trying again."
+msgstr ""
+"Ein anderer Job läuft gerade,\n"
+"bitte warten, bis er beendet ist, und dann erneut versuchen."
 
 msgid "Antarctica"
 msgstr "Antarctica"
@@ -2934,12 +2924,12 @@ msgstr "Broadcom Standard"
 msgid "Brunei Darussalam"
 msgstr "Brunei Darussalam"
 
-msgid "Buffer descrambled data before starting playback. Fixes audio dropouts with passthrough AC3 by ensuring enough data is available when the decoder starts. Higher values are more stable but increase channel switch time. *Restart E2 for changes to take effect."
-msgstr "Puffert entschlüsselte Daten vor Beginn der Wiedergabe. Behebt Tonaussetzer bei AC3-Passthrough, indem sichergestellt wird, dass beim Start des Dekoders genügend Daten verfügbar sind. Höhere Werte sind stabiler, erhöhen aber die Umschaltzeit zwischen Sendern. Starte Enigma2 neu, um die Änderung zu aktivieren."
-
 #, python-format
 msgid "Buffering %d%%"
 msgstr "Pufferung %d%%"
+
+msgid "Buffers the descrambled stream before the decoder starts. Fixes audio dropouts with passthrough (AC3) audio. Higher values are more stable but make channel switching slower."
+msgstr "Puffert den entschlüsselten Datenstrom, bevor der Dekoder startet. Behebt Tonaussetzer bei Passthrough-Audio (AC3). Höhere Werte sind stabiler, machen das Umschalten der Sender aber langsamer."
 
 msgid "Buffers:"
 msgstr "Puffer:"
@@ -3060,9 +3050,6 @@ msgstr "CCcam Freigabe Informationen"
 msgid "CCcam can't run whilst MGcamd is running"
 msgstr "Während MGcamd läuft kann CCcam nicht ausgeführt werden"
 
-msgid "CCcam can't run whilst MGcamd is running."
-msgstr "CCcam kann nicht zusammen mit MGcamd laufen."
-
 msgid "CEC address *"
 msgstr "CEC-Adresse *"
 
@@ -3102,8 +3089,8 @@ msgstr ""
 msgid "CVBS"
 msgstr "CVBS"
 
-msgid "CW Delay Compensation *"
-msgstr "CW-Verzögerungsausgleich *"
+msgid "CW delay compensation"
+msgstr "CW-Verzögerungsausgleich"
 
 msgid "CaID: "
 msgstr "CaID: "
@@ -3216,6 +3203,10 @@ msgstr "Kann kein Signal finden - breche ab..."
 
 msgid "Cannot move to the trash can"
 msgstr "Die Datei konnte nicht in den Mülleimer verschoben werden."
+
+#, python-format
+msgid "Cannot read the UUID of '%s'."
+msgstr "Die UUID von '%s' kann nicht gelesen werden."
 
 #, python-format
 msgid "Cannot unmount partition '%s'.  Make sure this partition is not in use.  (SWAP, record/timeshift, etc.)"
@@ -3559,10 +3550,10 @@ msgid "Choose what channel to select when the EPG opens."
 msgstr "Wähle den Sender, der gewählt sein soll, wenn sich EPG öffnet."
 
 msgid "Choose what will be displayed when the 'EPG' button is pressed."
-msgstr "Wähle die Anzeige nach Drücken der EPG-Taste."
+msgstr "Wähle die Anzeige nach Drücken der 'EPG'-Taste."
 
 msgid "Choose what will be displayed when the 'INFO' button is pressed."
-msgstr "Wähle die Anzeige nach Drücken der Info-Taste."
+msgstr "Wähle die Anzeige nach Drücken der 'INFO'-Taste."
 
 msgid "Choose what you want the '0' button to do when PIP is active."
 msgstr "Wähle die Funktion der '0'-Taste, wenn PiP aktiv ist."
@@ -3711,6 +3702,12 @@ msgstr "Anzeige schließen"
 msgid "Close the Chkroot MultiBoot Manager"
 msgstr "Chkroot-Multi-Boot-Manager schließen"
 
+msgid "Close the information"
+msgstr "Information schließen"
+
+msgid "Close the network test"
+msgstr "Netzwerk-Test schließen"
+
 msgid "Close title selection"
 msgstr "Titelauswahl schließen"
 
@@ -3810,9 +3807,6 @@ msgstr "Comoros"
 
 msgid "Comparing against backup..."
 msgstr "Vergleiche mit Backup..."
-
-msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. *Restart E2 for changes to take effect."
-msgstr "Gleicht Entschlüsselungs-Keys (CW) aus, die zu spät eintreffen, indem die Wiedergabe verzögert wird. 'Automatisch' beginnt bei einer Zehntelsekunde und erhöht die Verzögerung, wenn ein Key zu spät kam, bis maximal fünf Sekunden. Ein fester Wert verzögert stattdessen jeden Senderwechsel um diese Zeit. Starte Enigma2 neu, um die Änderung zu aktivieren."
 
 msgid "Complete"
 msgstr "Komplett"
@@ -4418,6 +4412,9 @@ msgstr "Erstelle Liste der installierten Plugins..."
 msgid "Creating partition"
 msgstr "Partition erstellen"
 
+msgid "Creating the swap file failed."
+msgstr "Die Swap-Datei konnte nicht erstellt werden."
+
 msgid "Creating zip..."
 msgstr "Erstelle ZIP..."
 
@@ -4831,9 +4828,6 @@ msgstr "Tagesname Jahr/MM/T"
 msgid "Dayname Year/MM/DD"
 msgstr "Tagesname Jahr/MM/TT"
 
-msgid "De-select"
-msgstr "Deselektieren"
-
 msgid "Deactivate"
 msgstr "Deaktivieren"
 
@@ -4855,14 +4849,8 @@ msgstr "Debug in Datei"
 msgid "Debug+ Logs"
 msgstr "Debug+ Logs"
 
-msgid "Decoder Release Strategy *"
-msgstr "Dekoder-Freigabe-Strategie *"
-
-msgid "Decoder Start Delay *"
-msgstr "Dekoder-Startverzögerung *"
-
-msgid "Decoder Start Timeout *"
-msgstr "Dekoder-Start-Timeout *"
+msgid "Decoder start delay"
+msgstr "Dekoder-Startverzögerung"
 
 msgid "Decrement end time"
 msgstr "Verringere End-Zeit"
@@ -4974,6 +4962,9 @@ msgstr "Verzögerung beim Schließen eines Stream-Relay vor Tuner-Neuzuordnung. 
 msgid "Delay:"
 msgstr "Verzögerung:"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr "Verzögert die Wiedergabe, damit zu spät eintreffende Entschlüsselungs-Keys (CWs) keine Aussetzer verursachen. 'Automatisch' erhöht die Verzögerung bei Bedarf; ein fester Wert legt den Startwert fest. Gilt ab dem nächsten Senderwechsel."
+
 msgid "Delete"
 msgstr "Löschen"
 
@@ -5076,9 +5067,6 @@ msgstr "HTTP Streams bei Empfang entschlüsseln"
 
 msgid "Descramble sending http streams"
 msgstr "HTTP Streams entschlüsselt senden"
-
-msgid "Descrambling of CSA-ALT services by the dmxcsa kernel module. Only one of SoftCSA and DmxCSA can be enabled: enabling one disables the other. Enabling DmxCSA needs a full reboot; disabling it needs a restart of E2."
-msgstr "Entschlüsselung von CSA-ALT-Diensten durch das Kernelmodul dmxcsa. Nur eines von SoftCSA und DmxCSA kann aktiviert sein: Wird eines aktiviert, wird das andere deaktiviert. Das Aktivieren von DmxCSA erfordert einen vollständigen Neustart, das Deaktivieren einen Neustart von Enigma2."
 
 msgid "Description"
 msgstr "Beschreibung"
@@ -5649,13 +5637,13 @@ msgid "EPG access"
 msgstr "EPG-Zugriff"
 
 msgid "EPG button (long)"
-msgstr "EPG-Taste (lang)"
+msgstr "'EPG'-Taste (lang)"
 
 msgid "EPG button (short)"
-msgstr "EPG-Taste (kurz)"
+msgstr "'EPG'-Taste (kurz)"
 
 msgid "EPG button action"
-msgstr "EPG-Taste Standardaktion"
+msgstr "'EPG'-Taste Standardaktion"
 
 msgid "EPG event name prefixes to remove"
 msgstr "Teile aus Sendungsnamen entfernen"
@@ -5736,6 +5724,9 @@ msgstr "ECM Zeit"
 
 msgid "Ecm avg"
 msgstr "ECM Durchschnitt"
+
+msgid "Ecm info"
+msgstr "ECM-Info"
 
 msgid "Ecm last"
 msgstr "Letztes ECM"
@@ -5838,8 +5829,8 @@ msgstr "Aktiviere Autostart"
 msgid "Enable Bluetooth Audio"
 msgstr "Aktiviere BlueTooth Audio"
 
-msgid "Enable DmxCSA *"
-msgstr "DmxCSA aktivieren *"
+msgid "Enable DmxCSA"
+msgstr "DmxCSA aktivieren"
 
 msgid "Enable EIT EPG"
 msgstr "EIT EPG aktivieren"
@@ -5867,9 +5858,6 @@ msgstr "OpenTV-EPG herunter laden aktivieren"
 
 msgid "Enable SWAP at startup"
 msgstr "SWAP-Autostart"
-
-msgid "Enable SoftCSA *"
-msgstr "Aktiviere SoftCSA *"
 
 msgid "Enable ViaSat EPG"
 msgstr "ViaSat-EPG aktivieren"
@@ -7635,9 +7623,6 @@ msgstr "Wie viele Minuten aufnehmen?"
 msgid "How to display the date format for date items in the About screen."
 msgstr "Wie soll das Datum im About Screen dargestellt werden."
 
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs clean shutdown first (more stable on some boxes). 'Aggressive' resets the HW-descrambler slots and also bypasses the in-process CSA-ALT cache. *Restart E2 for changes to take effect."
-msgstr "Wähle, wie der Hardware-Dekoder freigegeben werden soll, wenn zu Software-Entschlüsselung gewechselt wird. 'Quick' gibt sofort frei (schnelleres Umschalten). 'Normal' beendet den Dekoder regulär (stabiler auf manchen Boxen). 'Aggressiv' setzt die HW-Entschlüsselungs-Slots zurück und umgeht zusätzlich den prozessinternen CSA-ALT-Cache. Starte Enigma2 neu, um die Änderung zu aktivieren."
-
 msgid "Http(s) stream start delay"
 msgstr "HTTP(S) Verzögerung beim Start eines Streams"
 
@@ -7681,7 +7666,7 @@ msgid "INFO"
 msgstr "Info"
 
 msgid "INFO button action"
-msgstr "Info-Taste Standardaktion"
+msgstr "'INFO'-Taste Standardaktion"
 
 msgid "INS"
 msgstr ""
@@ -7768,6 +7753,9 @@ msgstr "Sollen die 'PO' Pakete im Plugin-Browser angezeigt werden?"
 
 msgid "If set to 'yes' it will show the 'SRC' packages in browser."
 msgstr "Sollen die 'SRC' Pakete im Plugin-Browser angezeigt werden?"
+
+msgid "If set to 'yes' it will show the kernel module packages in browser."
+msgstr "Sollen die Kernelmodul-Pakete im Plugin-Browser angezeigt werden?"
 
 msgid "If set to 'yes' shows a small TV screen in the EPG."
 msgstr "Soll ein PiG (kleines TV-Bild) im EPG angezeigt werden?"
@@ -7988,10 +7976,10 @@ msgid "Info (EPG) Long"
 msgstr "Info/EPG lang"
 
 msgid "Info button (long)"
-msgstr "Info-Taste (lang)"
+msgstr "'INFO'-Taste (lang)"
 
 msgid "Info button (short)"
-msgstr "Info-Taste (kurz)"
+msgstr "'INFO'-Taste (kurz)"
 
 msgid "Info icon width"
 msgstr "Info Icon Breite"
@@ -8232,6 +8220,9 @@ msgstr "Ungültiges Verzeichnis ausgewählt: %s"
 
 msgid "Invalid location"
 msgstr "Fehlerhaftes Verzeichnis"
+
+msgid "Invalid reply from webif"
+msgstr "Ungültige Antwort vom Web-Interface"
 
 msgid "Invalid transponder data"
 msgstr "Ungültige Transponderdaten"
@@ -8598,10 +8589,6 @@ msgstr "Letterbox"
 
 msgid "Letterbox zoom"
 msgstr "Letterbox"
-
-#, python-format
-msgid "Libdvbcsa version:\t%s\n"
-msgstr "Libdvbcsa-Version:\t%s\n"
 
 msgid "Liberia"
 msgstr "Liberia"
@@ -9049,9 +9036,6 @@ msgstr "Maximale Anzahl von Backups, die gespeichert bleiben sollen. Ältere wer
 
 msgid "Maximum number of days"
 msgstr "Maximalanzahl von Tagen"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting. Useful for boxes where waiting causes unnecessary delay. *Restart E2 for changes to take effect."
-msgstr "Maximale Wartezeit auf den ersten Entschlüsselungs-Key (CW), bevor der Dekoder gestartet wird. 'Deaktiviert' startet den Dekoder sofort, ohne zu warten. Nützlich für Boxen, bei denen das Warten eine unnötige Verzögerung verursacht. Starte Enigma2 neu, um die Änderung zu aktivieren."
 
 msgid "Maximum total space used (MB)"
 msgstr "Maximaler Speicherbedarf (MB)"
@@ -9515,6 +9499,12 @@ msgstr "Multi-Boot"
 msgid "Multiboot ERROR! - no STARTUP in boot partition."
 msgstr "Multi-Boot Fehler - Kein STARTUP in Boot-Partition."
 
+msgid "Multiboot ERROR! - unable to mount the boot partition, no USB slots have been added."
+msgstr "Multi-Boot Fehler - Die Boot-Partition konnte nicht eingehängt werden, es wurden keine USB-Slots hinzugefügt."
+
+msgid "Multiboot ERROR! - unable to mount the boot partition, the slot has not been changed."
+msgstr "Multi-Boot Fehler - Die Boot-Partition konnte nicht eingehängt werden, der Slot wurde nicht geändert."
+
 msgid "Multiboot only able to restore this backup to mmc slot1"
 msgstr "Multi-Boot kann dieses Backup nur auf MMC Slot 1 wiederherstellen"
 
@@ -9559,9 +9549,6 @@ msgstr ""
 
 msgid "Märchen"
 msgstr ""
-
-msgid "N"
-msgstr "N"
 
 msgid "N/A"
 msgstr "N/V"
@@ -9683,7 +9670,7 @@ msgid "Nauru"
 msgstr "Nauru"
 
 msgid "Navigate up/down with UP/DOWN buttons and page up/down with LEFT/RIGHT. EXIT to return to the help screen. OK to perform the action described in the currently highlighted help."
-msgstr "Navigiere hoch/runter mit HOCH/RUNTER Tasten und Seite hoch/runter mit den LINKS/RECHTS Tasten. 'EXIT', um zur Hilfe zurückzukehren. 'OK', um die gewählte Aktion auszuführen."
+msgstr "Navigiere hoch/runter mit den 'HOCH'/'RUNTER'-Tasten und Seite hoch/runter mit den 'LINKS'/'RECHTS'-Tasten. 'EXIT', um zur Hilfe zurückzukehren. 'OK', um die gewählte Aktion auszuführen."
 
 msgid "Navigation"
 msgstr "Navigation"
@@ -9755,10 +9742,7 @@ msgid "Network wizard"
 msgstr "Netzwerkassistent"
 
 msgid "Network:"
-msgstr "Netzwerk:"
-
-msgid "NetworkInadynSetup"
-msgstr "DYNDNS-Netzwerkeinstellungen"
+msgstr "Netzwerk"
 
 msgid "Neue Medien"
 msgstr ""
@@ -9833,6 +9817,9 @@ msgstr "Kein (unterstütztes) DVD-Laufwerk gefunden."
 msgid "No -check dmxcsa installation and Oscam status"
 msgstr "Nein - Installation von dmxcsa und Oscam-Status prüfen"
 
+msgid "No CCcam readers found."
+msgstr "Keine CCcam-Reader gefunden."
+
 msgid "No Category"
 msgstr ""
 
@@ -9898,18 +9885,8 @@ msgid ""
 msgstr "Keine Konfigurationsdatei für Ncam gefunden - bitte Ncam einrichten."
 
 msgid ""
-"No config files found, please setup Ncam first\n"
-"in /etc/tuxbox/config."
-msgstr "Keine Konfigurationsdatei für Ncam gefunden - bitte Ncam einrichten."
-
-msgid ""
 "No config files found, please setup Oscam first\n"
 "in /etc/tuxbox/config"
-msgstr "Keine Konfigurationsdateien gefunden - bitte OScam einrichten."
-
-msgid ""
-"No config files found, please setup Oscam first\n"
-"in /etc/tuxbox/config."
 msgstr "Keine Konfigurationsdateien gefunden - bitte OScam einrichten."
 
 msgid ""
@@ -10019,22 +9996,16 @@ msgstr "Keine Updates gefunden. Weiter mit 'OK'."
 msgid "No user installed plugins found"
 msgstr "Keine installierten Plugins gefunden"
 
+#, python-format
+msgid ""
+"No valid reply from the %s webif.\n"
+"Check that the cam is running and the settings in Setup."
+msgstr ""
+"Keine gültige Antwort vom %s Web-Interface.\n"
+"Bitte prüfen, ob die Cam läuft, und die Einstellungen im Setup kontrollieren."
+
 msgid "No wireless networks found! Searching..."
 msgstr "Kein WLAN gefunden - suche..."
-
-msgid ""
-"No working local network adapter found.\n"
-"Please verify that you have attached a network cable and your network is configured correctly."
-msgstr ""
-"Kein funktionierender Netzwerkadapter gefunden.\n"
-"Stelle sicher, dass ein Netzwerkkabel angeschlossen ist, und dass das Netzwerk richtig konfiguriert ist."
-
-msgid ""
-"No working wireless network adapter found.\n"
-"Please verify that you have attached a compatible WLAN device and your network is configured correctly."
-msgstr ""
-"Kein funktionierender WLAN-Netzwerkadapter gefunden.\n"
-"Stelle sicher, dass ein kompatibles Gerät angeschlossen ist, oder aktiviere den internen Netzwerkadapter."
 
 msgid ""
 "No working wireless network interface found.\n"
@@ -10187,10 +10158,10 @@ msgid "OK"
 msgstr "'OK'"
 
 msgid "OK button (long)"
-msgstr "OK-Taste (lang)"
+msgstr "'OK'-Taste (lang)"
 
 msgid "OK button (short)"
-msgstr "OK-Taste (kurz)"
+msgstr "'OK'-Taste (kurz)"
 
 msgid "OK, to perform a restore"
 msgstr "'OK', zum Wiederherstellen"
@@ -10634,6 +10605,9 @@ msgstr "Durchschleifen"
 msgid "Password"
 msgstr "Passwort"
 
+msgid "Password (httppwd)"
+msgstr "Passwort (httppwd)"
+
 msgid "Password (httpuser)"
 msgstr "Passwort (httpuser)"
 
@@ -10996,10 +10970,10 @@ msgid "Please select medium to be scanned"
 msgstr "Speichermedium zum Durchsuchen auswählen"
 
 msgid "Please select the default action of the EPG button"
-msgstr "Standardaktion für EPG-Taste wählen"
+msgstr "Standardaktion für 'EPG'-Taste wählen"
 
 msgid "Please select the default action of the INFO button"
-msgstr "Standardaktion für Info-Taste wählen"
+msgstr "Standardaktion für 'INFO'-Taste wählen"
 
 msgid "Please select the file to restore."
 msgstr "Eine Datei zum Wiederherstellen auswählen."
@@ -11474,9 +11448,9 @@ msgid ""
 "\n"
 "Press left/right to see different log types"
 msgstr ""
-"Drücke hoch/runter, um durch das gewählte Log zu scrollen\n"
+"Drücke 'Hoch'/'Runter', um durch das gewählte Log zu scrollen\n"
 "\n"
-"Drücke links/rechts, um die verschiedenen Logarten zu sehen"
+"Drücke 'Links'/'Rechts', um die verschiedenen Logarten zu sehen"
 
 msgid "Press yellow to set this interface as the default interface."
 msgstr "Drücke 'Gelb', um diese Schnittstelle als Standard festzulegen."
@@ -11508,9 +11482,6 @@ msgstr ""
 
 msgid "Processing"
 msgstr "Ausführung"
-
-msgid "Processing, please wait"
-msgstr "Verarbeitung, bitte warten"
 
 #, python-format
 msgid "Processor temperature:\t%s"
@@ -12372,6 +12343,9 @@ msgstr "Softcam neu starten"
 msgid "Restart test"
 msgstr "Test neu starten"
 
+msgid "Restart the network test"
+msgstr "Netzwerk-Test neu starten"
+
 msgid "Restart your network connection and interfaces.\n"
 msgstr "Neustart der Netzwerk-Konfiguration.\n"
 
@@ -12556,9 +12530,6 @@ msgstr "Rust Version:\t%s\n"
 
 msgid "Rwanda"
 msgstr "Rwanda"
-
-msgid "S"
-msgstr ""
 
 msgid "S-Video"
 msgstr "S-Video"
@@ -13008,9 +12979,6 @@ msgstr "Seekbar mit folgender Taste aktivieren"
 msgid "Seekbar sensibility"
 msgstr "Empfindlichkeit der Seekbar"
 
-msgid "Selct shares"
-msgstr "Wähle Freigaben"
-
 msgid "Select"
 msgstr "Auswählen"
 
@@ -13223,10 +13191,10 @@ msgid "Select days"
 msgstr "Tage auswählen"
 
 msgid "Select default action of EPG button"
-msgstr "Wähle Standardaktion der EPG-Taste"
+msgstr "Wähle Standardaktion der 'EPG'-Taste"
 
 msgid "Select default action of INFO button"
-msgstr "Wähle Standardaktion der Info-Taste"
+msgstr "Wähle Standardaktion der 'INFO'-Taste"
 
 msgid "Select destination for:"
 msgstr "Wähle Ziel für:"
@@ -13251,9 +13219,6 @@ msgstr "Wähle horizontale Auflösung:"
 
 msgid "Select how quickly the dish should move between satellites."
 msgstr "Konfiguriere die Rotorgeschwindigkeit für die Bewegung zwischen den Satelliten."
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible). *Restart E2 for changes to take effect."
-msgstr "Wie soll der entschlüsselte Datenstrom verarbeitet werden? 'Automatisch' verwendet asynchrones Schreiben (geringere CPU-Last) mit automatischem Rückfall auf synchrones Schreiben, falls Kernel-AIO nicht unterstützt wird. 'Synchron' erzwingt blockierendes Schreiben (stabil, höchste Kompatibilität). *Enigma2 muss neu gestartet werden, damit die Änderungen wirksam werden."
 
 msgid "Select how the satellite dish is set up. i.e. fixed dish, single LNB, DiSEqC switch, positioner, etc."
 msgstr "Wie ist die Satellitenschüssel angebracht, z.B. fester Anbau, ein LNB, DiSEqC Switch, Rotor usw.?"
@@ -13372,8 +13337,14 @@ msgstr "Wähle Filmpfad"
 msgid "Select the next item in list or move cursor right"
 msgstr "Wähle nächsten Eintrag oder bewege Cursor rechts"
 
+msgid "Select the next test"
+msgstr "Wähle nächsten Test"
+
 msgid "Select the previous item in list or move cursor left"
 msgstr "Wähle vorherigen Eintrag oder bewege Cursor links"
+
+msgid "Select the previous test"
+msgstr "Wähle vorherigen Test"
 
 msgid "Select the protocol used by your SCR device. Choices are 'SCR Unicable' (Unicable), or 'SCR JESS' (JESS, also known as Unicable II)."
 msgstr "Wähle das Unicable Format deines Geräts. Zur Wahl stehen 'SCR Unicable' (Unicable I Format) oder 'SCR JESS' (Unicable II Format)."
@@ -14088,8 +14059,14 @@ msgstr "Zeige die Infobar beim Sendungswechsel"
 msgid "Show infobar on skip forward/backward"
 msgstr "Zeige die Infobar beim Spulen"
 
+msgid "Show information about the selected test"
+msgstr "Zeige Informationen zum gewählten Test"
+
 msgid "Show job tasks in extensions"
 msgstr "Zeige Jobs in der Erweiterungsliste"
+
+msgid "Show kernel modules"
+msgstr "Zeige Kernelmodule"
 
 msgid "Show list of similar programs"
 msgstr "Zeige ähnliche Sendungen"
@@ -14577,8 +14554,8 @@ msgstr ""
 msgid "Society & Culture"
 msgstr ""
 
-msgid "SoftCSA / DmxCSA Settings"
-msgstr "SoftCSA-/DmxCSA-Einstellungen"
+msgid "SoftCSA Settings"
+msgstr "SoftCSA-Einstellungen"
 
 msgid "Softcam Actions"
 msgstr "Softcam-Aktionen"
@@ -14613,24 +14590,27 @@ msgstr "Softcam Überprüfung"
 msgid "SoftcamScript enable/disable cam restart"
 msgstr "Softcam-Skript Neustart"
 
+msgid "SoftcamScript running"
+msgstr "Softcam-Skript läuft"
+
 msgid "SoftcamScript select camscript"
 msgstr "Wähle Softcam-Skript"
 
+#, python-format
+msgid "Software Descrambling:\t%s\n"
+msgstr "Software-Entschlüsselung:\t%s\n"
+
 msgid "Software Update"
 msgstr "Software-Update"
-
-msgid "Software descrambling of CSA-ALT services by enigma2 (libdvbcsa). Only one of SoftCSA and DmxCSA can be enabled: enabling one disables the other. *Restart E2 for changes to take effect."
-msgstr "Software-Entschlüsselung von CSA-ALT-Diensten durch Enigma2 (libdvbcsa). Nur eines von SoftCSA und DmxCSA kann aktiviert sein: Wird eines aktiviert, wird das andere deaktiviert. Starte Enigma2 neu, um die Änderung zu aktivieren."
-
-#, python-format
-msgid "Software descrambling:\t%s\n"
-msgstr "Software-Entschlüsselung:\t%s\n"
 
 msgid "Software update"
 msgstr "Software-Update"
 
 msgid "Software update settings"
 msgstr "Software-Update-Einstellungen"
+
+msgid "Software versions"
+msgstr "Software-Versionen"
 
 msgid "Solomon Islands"
 msgstr "Solomon Islands"
@@ -14658,9 +14638,6 @@ msgstr "Feeds sind wegen Wartungsarbeiten nicht erreichbar"
 
 msgid "Sorry the feeds are down for maintenance. Please try again later."
 msgstr "Wegen Wartungsarbeiten sind die Feeds zurzeit nicht erreichbar - bitte später erneut versuchen."
-
-msgid "Sorry the feeds are down for maintenance. Please try using Backup manager to restore plugins later."
-msgstr "Wegen Wartungsarbeiten sind die Feeds zurzeit nicht erreichbar - bitte Backup-Manager später verwenden, um Plugins wiederherzustellen."
 
 msgid "Sorry the feeds are down for maintenance. Please try using the Backup manager to restore plugins later."
 msgstr "Wegen Wartungsarbeiten sind die Feeds zurzeit nicht erreichbar - bitte Backup-Manager später verwenden, um Plugins wiederherzustellen."
@@ -14834,10 +14811,10 @@ msgid "Standby"
 msgstr "Standby"
 
 msgid "Standby & Restart"
-msgstr "Standby/Neustart"
+msgstr "Power"
 
 msgid "Standby / restart"
-msgstr "Standby/Neustart"
+msgstr "Power"
 
 msgid "Standby LED"
 msgstr "Standby-LED"
@@ -14880,6 +14857,9 @@ msgstr "Starte die Chkroot-Multi-Boot-Initialisierung"
 
 msgid "Start the UBI Multiboot initialization"
 msgstr "Starte UBI-Multi-Boot Initialisierung"
+
+msgid "Start the network test"
+msgstr "Netzwerk-Test starten"
 
 msgid "Start time"
 msgstr "Startzeit"
@@ -14991,6 +14971,9 @@ msgstr "Stoppe Test nach # fehlgeschlagenen Transpondern"
 
 msgid "Stop testing plane after # successful transponders"
 msgstr "Stoppe Test nach # erfolgreichen Transpondern"
+
+msgid "Stop the network test"
+msgstr "Netzwerk-Test stoppen"
 
 msgid "Stop this recording"
 msgid_plural "Stop these recordings"
@@ -15298,9 +15281,6 @@ msgstr "Symbolrate & FEC"
 msgid "Symbol rate:"
 msgstr "Symbolrate:"
 
-msgid "Sync Mode *"
-msgstr "Sync-Modus *"
-
 msgid "Sync failure moving back to origin !"
 msgstr "Sync-Fehler, gehe zurück zum Anfangspunkt."
 
@@ -15309,9 +15289,6 @@ msgstr "Synchronisiere Zeit mit"
 
 msgid "Synchronize system time using transponder or internet."
 msgstr "Synchronisiere Systemzeit mit Transponder oder Internet."
-
-msgid "Synchronous"
-msgstr "Synchron"
 
 msgid "Syrian Arab Republic"
 msgstr "Syrian Arab Republic"
@@ -15643,8 +15620,8 @@ msgstr ""
 "Die Änderungen erfordern einen Neustart.\n"
 "Jetzt %s %s neu starten?"
 
-msgid "The chosen location does not exist, using /media/hdd."
-msgstr "Das gewählte Verzeichnis existiert nicht. /media/hdd wird verwendet."
+msgid "The command failed for the package:\n"
+msgstr "Der Befehl ist für das Paket fehlgeschlagen:\n"
 
 msgid "The command to wake from standby will be sent multiple times."
 msgstr "Der Befehl zum Aufwachen aus Standby wird mehrfach gesendet."
@@ -15673,6 +15650,10 @@ msgstr "Bildhöhe: Der Input wird auf diesen Wert skaliert."
 
 msgid "The image will then be downloaded to the 'Backup location'."
 msgstr "Das Image wird in das Backup-Verzeichnis heruntergeladen."
+
+#, python-format
+msgid "The installation or removal of %s is still running. Please try again when it has finished."
+msgstr "Die Installation oder Entfernung von %s läuft noch - bitte erneut versuchen, wenn sie beendet ist."
 
 msgid "The list is already sorted to the default."
 msgstr "Die Sortierung ist schon auf Standard."
@@ -15717,6 +15698,9 @@ msgstr "Sender wurde zu Favoriten hinzugefügt."
 
 msgid "The service has been added to the selected bouquet."
 msgstr "Sender wurde zur gewählten Favoritenliste hinzugefügt."
+
+msgid "The settings backup failed. Do you want to continue anyway?"
+msgstr "Die Sicherung der Einstellungen ist fehlgeschlagen. Trotzdem fortfahren?"
 
 #, python-format
 msgid "The user interface of your %s %s is restarting"
@@ -16572,6 +16556,10 @@ msgstr "Es kann nicht vom Backup-Gerät gelesen werden. Bitte prüfe, ob es zug�
 msgid "Unable to read swap information"
 msgstr "SWAP-Information konnte nicht gelesen werden."
 
+#, python-format
+msgid "Unable to read the UUID of the USB device /dev/%s, no USB slots have been added."
+msgstr "Die UUID des USB-Geräts /dev/%s konnte nicht gelesen werden, es wurden keine USB-Slots hinzugefügt."
+
 msgid "Uncover dashed flickering line for this service"
 msgstr "Zeige flackernde weiße Linie am oberen Bildrand"
 
@@ -16854,6 +16842,9 @@ msgstr "Verwende Frequenz oder Sender"
 msgid "Use geolocation to set the current time zone location"
 msgstr "Verwende Geolocation, um die Zeitzone festzulegen"
 
+msgid "Use https"
+msgstr "https verwenden"
+
 msgid "Use individual settings for each directory"
 msgstr "Individuelle Einstellungen für jeden Ordner verwenden"
 
@@ -16862,6 +16853,9 @@ msgstr "Verwende Interface"
 
 msgid "Use official channel numbering"
 msgstr "Verwende offizielle Sendernummern"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr "Verwende eine Verbindung für IPTV-Wiedergabe und -Aufnahme"
 
 msgid "Use original DVB subtitle position"
 msgstr "Verwende originale Position der DVB Untertitel"
@@ -16900,7 +16894,7 @@ msgid "Use the LEFT/RIGHT buttons on your remote to move the user interface up/d
 msgstr "Verwende die Tasten Links/Rechts, um das OSD nach oben/unten zu verschieben."
 
 msgid "Use the UP and DOWN keys to select language, Menu key to install new language. Afterwards press the OK button."
-msgstr "Verwende die Hoch/Runter-Tasten, um die Sprache auszuwählen, Menü, um eine neue Sprache zu installieren. Danach drücke 'OK'."
+msgstr "Verwende die 'HOCH'/'RUNTER'-Tasten, um die Sprache auszuwählen, 'MENU', um eine neue Sprache zu installieren. Danach drücke 'OK'."
 
 msgid "Use the alternative or the conventional radio mode."
 msgstr "Alternativen oder konventionellen Radio-Modus verwenden."
@@ -16921,7 +16915,7 @@ msgid "Use the network wizard to configure your Network\n"
 msgstr "Verwende den Netzwerkassistenten, um das Netzwerk zu konfigurieren\n"
 
 msgid "Use the up/down keys on your remote control to select an option. After that, press OK."
-msgstr "Mit den hoch/runter-Tasten kann eine Option gewählt werden. Danach bitte 'OK' drücken."
+msgstr "Mit den 'HOCH'/'RUNTER'-Tasten kann eine Option gewählt werden. Danach bitte 'OK' drücken."
 
 msgid "Use the wizard to set up basic features"
 msgstr "Verwende den Assistenten für die Grundeinstellungen"
@@ -17604,6 +17598,9 @@ msgstr "Sollen Mülleimer im Netzwerk überprüft werden, ob sie aufgeräumt wer
 msgid "When enabled, number markers will be hidden."
 msgstr "Sollen Nummer-Markierungen versteckt werden?"
 
+msgid "When enabled, playback and recording of the same IPTV stream share one connection to the provider. Use this when your provider allows only one connection at a time. On 4097 channels, playback restarts briefly when a recording of the channel you are watching starts or ends."
+msgstr "Sollen Wiedergabe und Aufnahme desselben IPTV-Streams eine gemeinsame Verbindung zum Anbieter nutzen? Verwende dies, wenn dein Anbieter nur eine Verbindung gleichzeitig erlaubt. Bei 4097-Sendern startet die Wiedergabe kurz neu, wenn eine Aufnahme des gerade gesehenen Senders beginnt oder endet."
+
 msgid "When enabled, pressing '0' will zap you to the first channel in your first bouquet and delete your zap-history."
 msgstr "Soll man mit '0' zum ersten Sender der ersten Favoritenliste können? Der Senderverlauf wird dann gelöscht."
 
@@ -17657,6 +17654,9 @@ msgstr "Soll diese Einstellung mehr Gewicht haben als 'bevorzugter Tuner'?"
 
 msgid "When enabled, timeshift starts automatically in background after the specified time."
 msgstr "Soll Timeshift automatisch zur angegebenen Zeit starten?"
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr "Soll die Software-Entschlüsselung von CSA-ALT-Diensten aktiviert werden? Gilt ab dem nächsten Senderwechsel."
 
 msgid "When enabled, use DHCP for the IP configuration."
 msgstr "Soll der E2-Receiver DHCP zur Netzwerkkonfiguration nutzen?"
@@ -18040,10 +18040,6 @@ msgid "Your %s %s is not connected to the Internet. Please check your network se
 msgstr "Die %s %s ist nicht mit dem Internet verbunden - bitte Netzwerkeinstellungen prüfen und erneut versuchen."
 
 #, python-format
-msgid "Your %s %s is not connected to the Internet. Please try using Backup manager to restore plugins later."
-msgstr "Die %s %s ist nicht mit dem Internet verbunden - bitte die Plugins mit dem Backup-Manager später wiederherstellen."
-
-#, python-format
 msgid "Your %s %s is not connected to the Internet. Please try using the Backup manager to restore plugins later."
 msgstr "Die %s %s ist nicht mit dem Internet verbunden - bitte die Plugins mit dem Backup-Manager später wiederherstellen."
 
@@ -18108,9 +18104,6 @@ msgid ""
 msgstr ""
 "Die %s %s wird nach Entfernen des Services neu gestartet.\n"
 "Service jetzt entfernen?"
-
-msgid "Your STB will restart after pressing OK on your remote control."
-msgstr "Dein E2-Receiver wird neu starten, wenn du auf 'OK' drückst."
 
 msgid "Your collection exceeds the size of a single layer medium, you will need a blank dual layer DVD!"
 msgstr "Die Zusammenstellung überschreitet die Größe eines Single-Layer-Mediums, es wird ein Dual-Layer-Rohling benötigt."
@@ -18653,9 +18646,6 @@ msgstr "aktiviert"
 msgid "end cut here"
 msgstr "Schnitt endet hier"
 
-msgid "ene"
-msgstr "Ost-Nord-Ost"
-
 msgid "entertainment (10-16 year old)"
 msgstr "Unterhaltung (10-16 Jahre)"
 
@@ -18673,9 +18663,6 @@ msgstr "Fehler beim Start der Suche"
 
 msgid "error while scanning"
 msgstr "Fehler bei Suche"
-
-msgid "ese"
-msgstr "Ost-Süd-Ost"
 
 msgid "et4000"
 msgstr "et4000"
@@ -18995,9 +18982,6 @@ msgstr "N/V"
 msgid "nature/animals/environment"
 msgstr "Natur/Tiere/Umwelt"
 
-msgid "ne"
-msgstr "Nord-Ost"
-
 msgid "never"
 msgstr "niemals"
 
@@ -19021,12 +19005,6 @@ msgstr "Nachrichten/Gegenwart (allgemein)"
 
 msgid "news/weather report"
 msgstr "Nachrichten/Wetter"
-
-msgid "nne"
-msgstr "Nord-Nord-Ost"
-
-msgid "nnw"
-msgstr "Nord-Nord-West"
 
 msgid "no"
 msgstr "Nein"
@@ -19061,6 +19039,9 @@ msgstr "keine"
 msgid "normal"
 msgstr "normal"
 
+msgid "not available"
+msgstr "nicht verfügbar"
+
 msgid "not configured"
 msgstr "nicht konfiguriert"
 
@@ -19075,9 +19056,6 @@ msgstr "kein gültiges Frontend"
 
 msgid "nothing connected"
 msgstr "Nichts angeschlossen"
-
-msgid "nw"
-msgstr "Nord-West"
 
 msgid "of a DUAL layer medium used."
 msgstr "eines Dual-Layer-Mediums verwendet."
@@ -19164,6 +19142,12 @@ msgstr "Vorschulprogramm"
 
 msgid "preserve bookmarks in cuts"
 msgstr "Lesezeichen beim Schneiden erhalten"
+
+msgid "press OK"
+msgstr "OK drücken"
+
+msgid "press OK to return"
+msgstr "Zum Zurückkehren OK drücken"
 
 msgid "print debug"
 msgstr "Debug ausgeben"
@@ -19264,9 +19248,6 @@ msgstr "Scan-Status"
 
 msgid "science fiction/fantasy/horror"
 msgstr "Science Fiction/Fantasy/Horror"
-
-msgid "se"
-msgstr "Süd-Ost"
 
 msgid "sec"
 msgstr "Sek"
@@ -19394,12 +19375,6 @@ msgstr "Sport (allgemein)"
 msgid "sports magazine"
 msgstr "Sportmagazin"
 
-msgid "sse"
-msgstr "Süd-Süd-Ost"
-
-msgid "ssw"
-msgstr "Süd-Süd-West"
-
 msgid "standby "
 msgstr "Standby "
 
@@ -19414,9 +19389,6 @@ msgstr "Nur SVG"
 
 msgid "svg, then png"
 msgstr "SVG vor PNG"
-
-msgid "sw"
-msgstr "Süd-West"
 
 msgid "switch to bookmarks"
 msgstr "gehe zu Lesezeichen"
@@ -19605,7 +19577,7 @@ msgid "with left/right buttons"
 msgstr "Mit Links/Rechts Tasten"
 
 msgid "with long OK press"
-msgstr "Mit langer OK-Taste"
+msgstr "Mit langer 'OK'-Taste"
 
 msgid "with text"
 msgstr "Mit Text"
@@ -19613,14 +19585,8 @@ msgstr "Mit Text"
 msgid "with tuner name"
 msgstr "Mit Tunernamen"
 
-msgid "wnw"
-msgstr "West-Nord-West"
-
 msgid "working"
 msgstr "arbeite"
-
-msgid "wsw"
-msgstr "West-Süd-West"
 
 msgid "yellow"
 msgstr "Gelb"

@@ -113,18 +113,18 @@ AM_CONDITIONAL(DAGS3, test "$BOXTYPE" == "dags3")
 AM_CONDITIONAL(DAGS4, test "$BOXTYPE" == "dags4")
 AM_CONDITIONAL(DAGS5, test "$BOXTYPE" == "dags5")
 AM_CONDITIONAL(DAGS6, test "$BOXTYPE" == "dags6")
-AM_CONDITIONAL(DM900, test "$BOXTYPE" == "dm900")
-AM_CONDITIONAL(DM920, test "$BOXTYPE" == "dm920")
-AM_CONDITIONAL(DM7080, test "$BOXTYPE" == "dm7080")
-AM_CONDITIONAL(DM820, test "$BOXTYPE" == "dm820")
-AM_CONDITIONAL(DM520, test "$BOXTYPE" == "dm520")
+AM_CONDITIONAL(DM900, test "$MACHINEBUILD" == "dm900")
+AM_CONDITIONAL(DM920, test "$MACHINEBUILD" == "dm920")
+AM_CONDITIONAL(DM7080, test "$MACHINEBUILD" == "dm7080")
+AM_CONDITIONAL(DM820, test "$MACHINEBUILD" == "dm820")
+AM_CONDITIONAL(DM520, test "$MACHINEBUILD" == "dm520")
 AM_CONDITIONAL(DM7020HD, test "$BOXTYPE" == "dm7020hd")
 AM_CONDITIONAL(DM7020HDV2, test "$BOXTYPE" == "dm7020hdv2")
 AM_CONDITIONAL(DM800, test "$BOXTYPE" == "dm800")
 AM_CONDITIONAL(DM8000, test "$BOXTYPE" == "dm8000")
-AM_CONDITIONAL(DM800SE, test "$BOXTYPE" == "dm800se")
-AM_CONDITIONAL(DM800SEV2, test "$BOXTYPE" == "dm800sev2")
-AM_CONDITIONAL(DM500HD, test "$BOXTYPE" == "dm500hd")
+AM_CONDITIONAL(DM800SE, test "$MACHINEBUILD" == "dm800se")
+AM_CONDITIONAL(DM800SEV2, test "$MACHINEBUILD" == "dm800sev2")
+AM_CONDITIONAL(DM500HD, test "$MACHINEBUILD" == "dm500hd")
 AM_CONDITIONAL(DM500HDV2, test "$BOXTYPE" == "dm500hdv2")
 AM_CONDITIONAL(E3HD, test "$BOXTYPE" == "e3hd")
 AM_CONDITIONAL(EBOX5000, test "$BOXTYPE" == "ebox5000")
@@ -133,15 +133,15 @@ AM_CONDITIONAL(EBOX7358, test "$BOXTYPE" == "ebox7358")
 AM_CONDITIONAL(EBOXLUMI, test "$BOXTYPE" == "eboxlumi")
 AM_CONDITIONAL(ET10000, test "$BOXTYPE" == "et10000")
 AM_CONDITIONAL(ET4X00, test "$BOXTYPE" == "et4x00")
-AM_CONDITIONAL(ET5X00, test "$BOXTYPE" == "et5x00")
-AM_CONDITIONAL(ET6X00, test "$BOXTYPE" == "et6x00")
+AM_CONDITIONAL(ET5X00, test "$MACHINEBUILD" == "et5x00")
+AM_CONDITIONAL(ET6X00, test "$MACHINEBUILD" == "et6x00")
 AM_CONDITIONAL(ET8000, test "$BOXTYPE" == "et8000")
-AM_CONDITIONAL(ET9X00, test "$BOXTYPE" == "et9x00")
+AM_CONDITIONAL(ET9X00, test "$MACHINEBUILD" == "et9x00")
 AM_CONDITIONAL(EW7356, test `echo "$BOXTYPE"` == "ew7356")
 AM_CONDITIONAL(EW7358, test `echo "$BOXTYPE"` == "ew7358")
 AM_CONDITIONAL(EW7362, test `echo "$BOXTYPE"` == "ew7362")
-AM_CONDITIONAL(FORMULER1, test "$BOXTYPE" == formuler1)
-AM_CONDITIONAL(FORMULER3, test "$BOXTYPE" == formuler3)
+AM_CONDITIONAL(FORMULER1, test "$MACHINEBUILD" == formuler1)
+AM_CONDITIONAL(FORMULER3, test "$MACHINEBUILD" == formuler3)
 AM_CONDITIONAL(GB800SE, test "$BOXTYPE" == "gb800se")
 AM_CONDITIONAL(GB800SEPLUS, test "$BOXTYPE" == "gb800seplus")
 AM_CONDITIONAL(GB800SOLO, test "$BOXTYPE" == "gb800solo")
@@ -179,15 +179,15 @@ AM_CONDITIONAL(VG5000, test `echo "$BOXTYPE"` == "vg5000")
 AM_CONDITIONAL(VP7358CI, test "$BOXTYPE" == "vp7358ci")
 AM_CONDITIONAL(VUDUO, test "$BOXTYPE" == vuduo)
 AM_CONDITIONAL(VUDUO2, test "$BOXTYPE" == vuduo2)
-AM_CONDITIONAL(VUDUO4K, test "$BOXTYPE" == vuduo4k)
-AM_CONDITIONAL(VUDUO4KSE, test "$BOXTYPE" == vuduo4kse)
+AM_CONDITIONAL(VUDUO4K, test "$MACHINEBUILD" == vuduo4k)
+AM_CONDITIONAL(VUDUO4KSE, test "$MACHINEBUILD" == vuduo4kse)
 AM_CONDITIONAL(VUDUO4KLITE, test "$BOXTYPE" == vuduo4klite)
 AM_CONDITIONAL(VUSOLO, test "$BOXTYPE" == vusolo)
 AM_CONDITIONAL(VUSOLO2, test "$BOXTYPE" == vusolo2)
-AM_CONDITIONAL(VUSOLO4K, test "$BOXTYPE" == vusolo4k)
+AM_CONDITIONAL(VUSOLO4K, test "$MACHINEBUILD" == vusolo4k)
 AM_CONDITIONAL(VUSOLOSE, test "$BOXTYPE" == vusolose)
 AM_CONDITIONAL(VUULTIMO, test "$BOXTYPE" == vuultimo)
-AM_CONDITIONAL(VUULTIMO4K, test "$BOXTYPE" == vuultimo4k)
+AM_CONDITIONAL(VUULTIMO4K, test "$MACHINEBUILD" == vuultimo4k)
 AM_CONDITIONAL(VUUNO, test "$BOXTYPE" == vuuno)
 AM_CONDITIONAL(VUUNO4K, test "$BOXTYPE" == vuuno4k)
 AM_CONDITIONAL(VUUNO4KSE, test "$BOXTYPE" == vuuno4kse)
@@ -204,14 +204,14 @@ AM_CONDITIONAL(HAVE_GRAUTEC8000, test "$BOXTYPE" == dm8000)
 AM_CONDITIONAL(HAVE_GRAUTEC70X0, test "$BOXTYPE" == dm7020hd -o "$BOXTYPE" == dm7020hdv2 -o "$BOXTYPE" == dm7080)
 AM_CONDITIONAL(LCD_FRAMEBUFFER_MODE, test "$BOXTYPE" == et8500 -o "$BOXTYPE" == et8500s -o "$BOXTYPE" == 8100s)
 
-AS_IF([test "$BOXTYPE" == "dm900"],[AC_DEFINE(HWDM900, 1,[dm900])])
-AS_IF([test "$BOXTYPE" == "dm920"],[AC_DEFINE(HWDM920, 1,[dm920])])
-AS_IF([test "$BOXTYPE" == "dm7080"],[AC_DEFINE(HWDM7080, 1,[dm7080])])
-AS_IF([test "$BOXTYPE" == "dm820"],[AC_DEFINE(HWDM820, 1,[dm820])])
-AS_IF([test "$BOXTYPE" == "dm520" -o "$BOXTYPE" == "dm525"],[AC_DEFINE(HWDM520, 1,[dm520])])
-AS_IF([test "$BOXTYPE" == "dm800se"],[AC_DEFINE(HWDM800SE, 1,[dm800se])])
+AS_IF([test "$MACHINEBUILD" == "dm900"],[AC_DEFINE(HWDM900, 1,[dm900])])
+AS_IF([test "$MACHINEBUILD" == "dm920"],[AC_DEFINE(HWDM920, 1,[dm920])])
+AS_IF([test "$MACHINEBUILD" == "dm7080"],[AC_DEFINE(HWDM7080, 1,[dm7080])])
+AS_IF([test "$MACHINEBUILD" == "dm820"],[AC_DEFINE(HWDM820, 1,[dm820])])
+AS_IF([test "$MACHINEBUILD" == "dm520" -o "$BOXTYPE" == "dm525"],[AC_DEFINE(HWDM520, 1,[dm520])])
+AS_IF([test "$MACHINEBUILD" == "dm800se"],[AC_DEFINE(HWDM800SE, 1,[dm800se])])
 AS_IF([test "$BOXTYPE" == "dm500hd"],[AC_DEFINE(HWDM500HD, 1,[dm500hd])])
-AS_IF([test "$BOXTYPE" == "dm800sev2"],[AC_DEFINE(HWDM800SEV2, 1,[dm800sev2])])
+AS_IF([test "$MACHINEBUILD" == "dm800sev2"],[AC_DEFINE(HWDM800SEV2, 1,[dm800sev2])])
 AS_IF([test "$BOXTYPE" == "dm500hdv2"],[AC_DEFINE(HWDM500HDV2, 1,[dm500hdv2])])
 AS_IF([test "$BOXTYPE" == "dm8000"],[AC_DEFINE(HWDM8000, 1,[dm8000])])
 AS_IF([test "$BOXTYPE" == "dm7020hd" -o "$BOXTYPE" == "dm7020hdv2"],[AC_DEFINE(HWDM7020HD, 1,[dm7020hd])])
@@ -245,14 +245,14 @@ AS_IF([test "$BOXTYPE" == "sx988"],[AC_DEFINE(HWSX988, 1,[sx988])])
 AS_IF([test "$BOXTYPE" == "sx88v2"],[AC_DEFINE(HWSX88V2, 1,[sx88v2])])
 AS_IF([test "$BOXTYPE" == "ustym4kpro"],[AC_DEFINE(HWUSTYM4KPRO, 1,[ustym4kpro])])
 AS_IF([test "$BOXTYPE" == "vuduo2"],[AC_DEFINE(HWVUDUO2, 1,[vuduo2])])
-AS_IF([test "$BOXTYPE" == "vuduo4k"],[AC_DEFINE(HWVUDUO4K, 1,[vuduo4k])])
-AS_IF([test "$BOXTYPE" == "vuduo4kse"],[AC_DEFINE(HWVUDUO4KSE, 1,[vuduo4kse])])
+AS_IF([test "$MACHINEBUILD" == "vuduo4k"],[AC_DEFINE(HWVUDUO4K, 1,[vuduo4k])])
+AS_IF([test "$MACHINEBUILD" == "vuduo4kse"],[AC_DEFINE(HWVUDUO4KSE, 1,[vuduo4kse])])
 AS_IF([test "$BOXTYPE" == "vuduo4klite"],[AC_DEFINE(HWVUDUO4KLITE, 1,[vuduo4klite])])
 AS_IF([test "$BOXTYPE" == "vusolo2"],[AC_DEFINE(HWVUSOLO2, 1,[vusolo2])])
-AS_IF([test "$BOXTYPE" == "vusolo4k"],[AC_DEFINE(HWVUSOLO4K, 1,[vusolo4k])])
+AS_IF([test "$MACHINEBUILD" == "vusolo4k"],[AC_DEFINE(HWVUSOLO4K, 1,[vusolo4k])])
 AS_IF([test "$BOXTYPE" == "vusolose"],[AC_DEFINE(HWVUSOLOSE, 1,[vusolose])])
 AS_IF([test "$BOXTYPE" == "vuultimo"],[AC_DEFINE(HWVUULTIMO, 1,[vuultimo])])
-AS_IF([test "$BOXTYPE" == "vuultimo4k"],[AC_DEFINE(HWVUULTIMO4K, 1,[vuultimo4k])])
+AS_IF([test "$MACHINEBUILD" == "vuultimo4k"],[AC_DEFINE(HWVUULTIMO4K, 1,[vuultimo4k])])
 AS_IF([test "$BOXTYPE" == "vuuno4k"],[AC_DEFINE(HWVUUNO4K, 1,[vuuno4k])])
 AS_IF([test "$BOXTYPE" == "vuuno4kse"],[AC_DEFINE(HWVUUNO4KSE, 1,[vuuno4kse])])
 AS_IF([test "$BOXTYPE" == "vuzero"],[AC_DEFINE(HWVUZERO, 1,[vuzero])])
@@ -264,8 +264,8 @@ dnl enough SoCs and GStreamer stacks to support the detection pipeline.
 dnl Not enabled for vuduo4klite, vuultimo4k and gbquad4kpro.
 has_sw_hdr_detection=no
 if test "$MACHINEBUILD" != "gbquad4kpro" -a "$MACHINEBUILD" != "vuduo4klite" -a "$MACHINEBUILD" != "vuultimo4k" \
-	-a \( "$BOXTYPE" == "vuduo4k"  -o "$BOXTYPE" == "vuduo4kse" \
-	 -o "$BOXTYPE" == "vusolo4k"   -o "$BOXTYPE" == "vuuno4k"   \
+	-a \( "$MACHINEBUILD" == "vuduo4k"  -o "$MACHINEBUILD" == "vuduo4kse" \
+	 -o "$MACHINEBUILD" == "vusolo4k"   -o "$BOXTYPE" == "vuuno4k"   \
 	 -o "$BOXTYPE" == "vuuno4kse"  -o "$BOXTYPE" == "vuzero4k"  \
 	 -o "$BOXTYPE" == "gb7252" \); then
 	has_sw_hdr_detection=yes
@@ -588,7 +588,7 @@ AS_IF([test "x$have_gles2" = "xyes"], [
   # shader code compiles in calls to them and the final link fails with
   # "undefined reference to glBindVertexArray". Those three boxes are simply
   # kept off the GLES3 path; every other box keeps the plain header check.
-  case "$BOXTYPE" in
+  case "$MACHINEBUILD" in
     vuduo4kse|vusolo4k|vuultimo4k)
       have_gles3=no
       ;;
@@ -596,7 +596,12 @@ AS_IF([test "x$have_gles2" = "xyes"], [
     # glBindVertexArrayOES/glGenVertexArraysOES but none of the core GLES3
     # symbols - while any GLES3/gl3.h that happens to be in the sysroot (e.g.
     # mesa's) would still turn HAVE_GLES3 on.
-    pulse4k|pulse4kmini|hd61|sf8008|sf8008m|gbmv200|h8se|h9|h9combo|h9combose|h9se|h10|h11|i55plus|i55se)
+    pulse4k|pulse4kmini|sf8008|sf8008m)
+      have_gles3=no
+      ;;
+  esac
+  case "$BOXTYPE" in
+    hd61|gbmv200|h8se|h9|h9combo|h9combose|h9se|h10|h11|i55plus|i55se)
       have_gles3=no
       ;;
   esac
@@ -652,25 +657,25 @@ AC_SUBST([GLES2_LIBS])
 # is unrelated to, and independent of, the FORCE_ALPHABLENDING_ACCELERATION
 # workaround below (that one is about the older 2D/bcm blit accelerator being
 # unreliable on these boxes, not about this GPU path).
-AM_CONDITIONAL(HAVE_DREAMBOX_EGL, test "x$use_egl" = "xyes" -a \( "$BOXTYPE" == "dm7080" -o "$BOXTYPE" == "dm820" -o "$BOXTYPE" == "dm900" -o "$BOXTYPE" == "dm920" \))
-if test "x$use_egl" = "xyes" -a \( "$BOXTYPE" == "dm7080" -o "$BOXTYPE" == "dm820" -o "$BOXTYPE" == "dm900" -o "$BOXTYPE" == "dm920" \); then
+AM_CONDITIONAL(HAVE_DREAMBOX_EGL, test "x$use_egl" = "xyes" -a \( "$MACHINEBUILD" == "dm7080" -o "$MACHINEBUILD" == "dm820" -o "$MACHINEBUILD" == "dm900" -o "$MACHINEBUILD" == "dm920" \))
+if test "x$use_egl" = "xyes" -a \( "$MACHINEBUILD" == "dm7080" -o "$MACHINEBUILD" == "dm820" -o "$MACHINEBUILD" == "dm900" -o "$MACHINEBUILD" == "dm920" \); then
 	AC_DEFINE(HAVE_DREAMBOX_EGL, 1, [Dreambox VC5/BEGL EGL pixmap backend available])
 fi
 
-if test "$BOXTYPE" == "dm7080" -o "$BOXTYPE" == "dm820" -o "$BOXTYPE" == "dm900" -o "$BOXTYPE" == "dm920" -o "$BOXTYPE" == "dm520"; then
+if test "$MACHINEBUILD" == "dm7080" -o "$MACHINEBUILD" == "dm820" -o "$MACHINEBUILD" == "dm900" -o "$MACHINEBUILD" == "dm920" -o "$MACHINEBUILD" == "dm520"; then
 	AC_DEFINE(CONFIG_ION, 1,[define BOX use ION Allocator])
 	AC_DEFINE(DREAMBCM_ION_ACCEL, 1,[define Dreambox Broadcom ION framebuffer acceleration])
 fi
 
-if test "$BOXTYPE" == "dm7080" -o "$BOXTYPE" == "dm820" -o "$BOXTYPE" == "dm800se" -o "$BOXTYPE" == "dm800sev2" -o "$BOXTYPE" == "dm7020hd" -o "$BOXTYPE" == "dm7020hdv2" -o "$BOXTYPE" == "dm900" -o "$BOXTYPE" == "dm920"; then
+if test "$MACHINEBUILD" == "dm7080" -o "$MACHINEBUILD" == "dm820" -o "$MACHINEBUILD" == "dm800se" -o "$MACHINEBUILD" == "dm800sev2" -o "$BOXTYPE" == "dm7020hd" -o "$BOXTYPE" == "dm7020hdv2" -o "$MACHINEBUILD" == "dm900" -o "$MACHINEBUILD" == "dm920"; then
 	AC_DEFINE(DREAMBOX_DUAL_TUNER, 1,[define BOXTYPE DM7080])
 fi
 
-if test "$BOXTYPE" == "dm7080" -o "$BOXTYPE" == "dm820" -o "$BOXTYPE" == "dm900" -o "$BOXTYPE" == "dm920"; then
+if test "$MACHINEBUILD" == "dm7080" -o "$MACHINEBUILD" == "dm820" -o "$MACHINEBUILD" == "dm900" -o "$MACHINEBUILD" == "dm920"; then
 	AC_DEFINE(HAVE_HDMIIN_DM, 1,[has hdmi in dm])
 fi
 
-if test "$BOXTYPE" == "dm900" -o "$BOXTYPE" == "dm920"; then
+if test "$MACHINEBUILD" == "dm900" -o "$MACHINEBUILD" == "dm920"; then
 	AC_DEFINE(LCD_DM900_Y_OFFSET, 4,[define LCD Y offset for dm900 and dm920])
 	AC_DEFINE(HAVE_DM_FBC, 1,[define for dm900 and dm920])
 	AC_DEFINE(FORCE_ALPHABLENDING_ACCELERATION, 1,[define when the framebuffer acceleration has alphablending support, but detection slow down all])
@@ -735,8 +740,8 @@ AC_SUBST([NXPL_LIBS])
 # sets (the models that actually ship a libvupl package) - not every VUPLUS*
 # BOXTYPE defined above has one (e.g. vuduo, vuduo4klite, vusolo, vuultimo,
 # vuuno, vuzero do not and are deliberately left out here).
-AM_CONDITIONAL(HAVE_VUPLUS_EGL, test "x$use_egl" = "xyes" -a \( "$BOXTYPE" == "vuduo2" -o "$BOXTYPE" == "vuduo4k" -o "$BOXTYPE" == "vuduo4kse" -o "$BOXTYPE" == "vusolo2" -o "$BOXTYPE" == "vusolo4k" -o "$BOXTYPE" == "vusolose" -o "$BOXTYPE" == "vuultimo4k" -o "$BOXTYPE" == "vuuno4k" -o "$BOXTYPE" == "vuuno4kse" -o "$BOXTYPE" == "vuzero4k" \))
-if test "x$use_egl" = "xyes" -a \( "$BOXTYPE" == "vuduo2" -o "$BOXTYPE" == "vuduo4k" -o "$BOXTYPE" == "vuduo4kse" -o "$BOXTYPE" == "vusolo2" -o "$BOXTYPE" == "vusolo4k" -o "$BOXTYPE" == "vusolose" -o "$BOXTYPE" == "vuultimo4k" -o "$BOXTYPE" == "vuuno4k" -o "$BOXTYPE" == "vuuno4kse" -o "$BOXTYPE" == "vuzero4k" \); then
+AM_CONDITIONAL(HAVE_VUPLUS_EGL, test "x$use_egl" = "xyes" -a \( "$BOXTYPE" == "vuduo2" -o "$MACHINEBUILD" == "vuduo4k" -o "$MACHINEBUILD" == "vuduo4kse" -o "$BOXTYPE" == "vusolo2" -o "$MACHINEBUILD" == "vusolo4k" -o "$BOXTYPE" == "vusolose" -o "$MACHINEBUILD" == "vuultimo4k" -o "$BOXTYPE" == "vuuno4k" -o "$BOXTYPE" == "vuuno4kse" -o "$BOXTYPE" == "vuzero4k" \))
+if test "x$use_egl" = "xyes" -a \( "$BOXTYPE" == "vuduo2" -o "$MACHINEBUILD" == "vuduo4k" -o "$MACHINEBUILD" == "vuduo4kse" -o "$BOXTYPE" == "vusolo2" -o "$MACHINEBUILD" == "vusolo4k" -o "$BOXTYPE" == "vusolose" -o "$MACHINEBUILD" == "vuultimo4k" -o "$BOXTYPE" == "vuuno4k" -o "$BOXTYPE" == "vuuno4kse" -o "$MACHINEBUILD" == "vuzero4k" \); then
 	AC_DEFINE(HAVE_VUPLUS_EGL, 1, [VU+ Nexus EGL window backend (libvupl) available])
 	PKG_CHECK_MODULES([VUPL], [libvupl], [], [
 		AC_MSG_ERROR([VU+ EGL build requires the "libvupl" pkg-config module (from libvupl/libvupl.inc in oe-alliance-core's meta-vuplus layer) - not found in the sysroot])
@@ -760,19 +765,22 @@ AC_SUBST([VUPL_LIBS])
 # BOXTYPE is the OE MACHINE, so this covers every MACHINEBUILD of these machines; which
 # MACHINEBUILDs actually get EGL is decided by ENABLE_E2EGL in egl-gles-extras/openvix.conf.
 hisi_mali_egl_box=no
+case "$MACHINEBUILD" in
+  pulse4k|pulse4kmini|sf8008|sf8008m) hisi_mali_egl_box=yes ;;
+esac
 case "$BOXTYPE" in
-  pulse4k|pulse4kmini|hd61|sf8008|sf8008m|gbmv200|h8se|h9|h9combo|h9combose|h9se|h10|h11|i55plus|i55se) hisi_mali_egl_box=yes ;;
+  hd61|gbmv200|h8se|h9|h9combo|h9combose|h9se|h10|h11|i55plus|i55se) hisi_mali_egl_box=yes ;;
 esac
 AM_CONDITIONAL(HAVE_HISI_MALI_EGL, test "x$use_egl" = "xyes" -a "x$hisi_mali_egl_box" = "xyes")
 if test "x$use_egl" = "xyes" -a "x$hisi_mali_egl_box" = "xyes"; then
 	AC_DEFINE(HAVE_HISI_MALI_EGL, 1, [HiSilicon Hi3798MV200 Mali Utgard fbdev EGL window backend available])
 fi
 
-if test "$BOXTYPE" == "dm900"; then
+if test "$MACHINEBUILD" == "dm900"; then
 	AC_DEFINE(DM900, 1, [Dreambox hardware])
 fi
 
-if test "$BOXTYPE" == "dm920"; then
+if test "$MACHINEBUILD" == "dm920"; then
 	AC_DEFINE(DM920, 1, [Dreambox hardware])
 fi
 
@@ -821,13 +829,13 @@ if test "$BOXTYPE" == "et7x00"; then
 	AC_DEFINE(FORCE_ALPHABLENDING_ACCELERATION, 1,[define when the framebuffer acceleration has alphablending support, but detection slow down all])
 fi
 
-if test "$BOXTYPE" == "sf8008" -o "$BOXTYPE" == "sf8008m" -o "$BOXTYPE" == "sx988" -o "$BOXTYPE" == "sfx6008" -o "$BOXTYPE" == "sx88v2" -o "$BOXTYPE" == "gbmv200" -o "$BOXTYPE" == "viper4k" -o "$BOXTYPE" == "beyonwizv2" -o "$BOXTYPE" == "ustym4kpro"; then
+if test "$MACHINEBUILD" == "sf8008" -o "$MACHINEBUILD" == "sf8008m" -o "$BOXTYPE" == "sx988" -o "$BOXTYPE" == "sfx6008" -o "$BOXTYPE" == "sx88v2" -o "$BOXTYPE" == "gbmv200" -o "$BOXTYPE" == "viper4k" -o "$BOXTYPE" == "beyonwizv2" -o "$BOXTYPE" == "ustym4kpro"; then
 	AC_DEFINE(HAVE_HISILICON, 1,[define add HISILICON chip])
 	AC_DEFINE(CONFIG_HISILICON_FB, 1,[define add HISILICON framebuffer blit])
 	AC_DEFINE(FORCE_ALPHABLENDING_ACCELERATION, 1,[define when the framebuffer acceleration has alphablending support, but detection slow down all])	
 fi
 
-if test "$BOXTYPE" == "pulse4k" -o "$BOXTYPE" == "pulse4kmini" -o "$BOXTYPE" == "hd61"; then
+if test "$MACHINEBUILD" == "pulse4k" -o "$MACHINEBUILD" == "pulse4kmini" -o "$BOXTYPE" == "hd61"; then
 	AC_DEFINE(HAVE_HISILICON, 1,[define add HISILICON chip])
 	AC_DEFINE(FORCE_NO_BLENDING_ACCELERATION, 1,[define when the framebuffer acceleration has alphablending support, but detection slow down all])
 fi
@@ -862,7 +870,7 @@ if test "$BOXTYPE" == "formuler4turbo"; then
 	AC_DEFINE(KEY_PLAY_ACTUALLY_IS_KEY_PLAYPAUSE, 1,[define when rc sends a KEY_PLAY event for its KEY_PLAYPAUSE key])
 fi
 
-if test "$BOXTYPE" == "formuler1"; then
+if test "$MACHINEBUILD" == "formuler1"; then
 	AC_DEFINE(KEY_BOOKMARKS_TO_KEY_MEDIA, 1,[define when rc Playlist sends a KEY_BOOKMARKS event for its KEY_MEDIA key])
 	AC_DEFINE(KEY_VIDEO_TO_KEY_FAVORITES, 1,[define when rc FAV key sends a KEY_VIDEO event for its KEY_FAVORITES key])
 fi

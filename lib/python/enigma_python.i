@@ -513,6 +513,7 @@ extern const char *getEnigmaLastCommitDate();
 extern const char *getEnigmaLastCommitHash();
 extern const char *getE2Rev();
 extern const char *getOARev();
+extern const char *getBoxType();
 extern const char *getGStreamerVersionString();
 extern const char *getEGLVersionString();
 extern const char *getGLESVersionString();
